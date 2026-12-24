@@ -9,6 +9,7 @@ Rails.application.routes.draw do
       resources :reports, only: %i[new create show] do
         patch :publish, on: :member
       end
+      resources :recommendations, only: %i[create]
     end
   end
 

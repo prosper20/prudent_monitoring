@@ -55,4 +55,14 @@
   <div class="md:col-span-2">
     <%= render "shared/risk_alerts", deal: @deal %>
   </div>
+
+  <div class="md:col-span-2">
+    <%= render "shared/recommendations", deal: @deal %>
+
+    <%= form_with url: prudent_transaction_recommendations_path(@deal), method: :post, class: "mt-3 flex gap-2" do |f| %>
+      <%= f.text_field "recommendation[body]", placeholder: "Add a recommendation or mitigation action…",
+            class: "flex-1 rounded-md border border-gray-300 px-3 py-2 text-sm" %>
+      <%= f.submit "Add", class: "rounded-md bg-gray-900 text-white px-4 py-2 text-sm font-medium hover:bg-gray-800 cursor-pointer" %>
+    <% end %>
+  </div>
 </div>
