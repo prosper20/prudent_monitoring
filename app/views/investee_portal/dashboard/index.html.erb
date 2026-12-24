@@ -1,3 +1,36 @@
-<% content_for :title, "Investee Dashboard" %>
-<h1 class="text-xl font-semibold mb-4">Investee Portal</h1>
-<p class="text-sm text-gray-600"><%= link_to "View my transactions", investee_transactions_path, class: "text-blue-600 hover:underline" %></p>
+<% content_for :title, "Business overview" %>
+
+<h1 class="text-xl font-semibold mb-6">Business overview</h1>
+
+<div class="mb-6">
+  <%= render "shared/stat_cards", cards: [
+        { label: "Capital deployed", value: naira(@total_deployed) },
+        { label: "Principal repaid", value: naira(@total_repaid) },
+        { label: "Outstanding obligations", value: naira(@total_outstanding) },
+        { label: "Open risk alerts", value: @open_alerts.size }
+      ] %>
+</div>
+
+<div class="grid md:grid-cols-2 gap-6 mb-6">
+  <div class="bg-white border border-gray-200 rounded-lg p-5">
+    <h2 class="font-semibold mb-1">Investors with access</h2>
+    <p class="text-xs text-gray-500 mb-3">
+      Access is mandated by investment agreements and remains in effect while contractual obligations are outstanding.
+    </p>
+    <% if @access_by_investor.any? %>
+      <% @access_by_investor.each do |investor, deals| %>
+        <div class="py-2 border-t border-gray-100 first:border-t-0">
+          <p class="text-sm font-medium"><%= investor.name %></p>
+          <p class="text-xs text-gray-500"><%= deals.map { |d| "#{d.reference} (#{d.commodity})" }.join(", ") %></p>
+        </div>
+      <% end %>
+    <% else %>
+      <p class="text-sm text-gray-500">No investors have access yet.</p>
+    <% end %>
+  </div>
+
+  <%= render "shared/portfolio_alerts", alerts: @open_alerts, portal: "investee" %>
+</div>
+
+<h2 class="font-semibold mb-3">Transactions</h2>
+<%= render "shared/transactions_table", deals: @deals, portal: "investee" %>
