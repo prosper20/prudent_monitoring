@@ -1,0 +1,94 @@
+# This file is auto-generated from the current state of the database. Instead
+# of editing this file, please use the migrations feature of Active Record to
+# incrementally modify your database, and then regenerate this schema definition.
+#
+# This file is the source Rails uses to define your schema when running `bin/rails
+# db:schema:load`. When creating a new database, `bin/rails db:schema:load` tends to
+# be faster and is potentially less error prone than running all of your
+# migrations from scratch. Old migrations may fail to apply correctly if those
+# migrations use external dependencies or application code.
+#
+# It's strongly recommended that you check this file into your version control system.
+
+ActiveRecord::Schema[8.1].define(version: 2026_12_24_115846) do
+  # These are extensions that must be enabled in order to support this database
+  enable_extension "pg_catalog.plpgsql"
+
+  create_table "deals", force: :cascade do |t|
+    t.bigint "investor_id", null: false
+    t.bigint "investee_id", null: false
+    t.string "reference", null: false
+    t.string "commodity", null: false
+    t.string "commercial_activity"
+    t.string "unit", default: "metric tonnes", null: false
+    t.decimal "capital_deployed", precision: 15, scale: 2, default: "0.0", null: false
+    t.decimal "expected_procurement_volume", precision: 15, scale: 2
+    t.decimal "actual_procurement_volume", precision: 15, scale: 2
+    t.decimal "deviation_threshold", precision: 5, scale: 2, default: "10.0", null: false
+    t.decimal "procurement_price", precision: 15, scale: 2
+    t.decimal "projected_selling_price", precision: 15, scale: 2
+    t.integer "status", default: 0, null: false
+    t.date "started_on"
+    t.date "expected_completion_on"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["investee_id"], name: "index_deals_on_investee_id"
+    t.index ["investor_id"], name: "index_deals_on_investor_id"
+    t.index ["reference"], name: "index_deals_on_reference", unique: true
+  end
+
+  create_table "investees", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "contact_email"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "investors", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "contact_email"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "milestones", force: :cascade do |t|
+    t.bigint "deal_id", null: false
+    t.string "name", null: false
+    t.date "target_date"
+    t.integer "status", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["deal_id"], name: "index_milestones_on_deal_id"
+  end
+
+  create_table "repayments", force: :cascade do |t|
+    t.bigint "deal_id", null: false
+    t.decimal "amount", precision: 15, scale: 2, null: false
+    t.date "recorded_on", null: false
+    t.string "note"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["deal_id"], name: "index_repayments_on_deal_id"
+  end
+
+  create_table "users", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "email", null: false
+    t.string "password_digest", null: false
+    t.integer "role", default: 0, null: false
+    t.bigint "investor_id"
+    t.bigint "investee_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["email"], name: "index_users_on_email", unique: true
+    t.index ["investee_id"], name: "index_users_on_investee_id"
+    t.index ["investor_id"], name: "index_users_on_investor_id"
+  end
+
+  add_foreign_key "deals", "investees"
+  add_foreign_key "deals", "investors"
+  add_foreign_key "milestones", "deals"
+  add_foreign_key "repayments", "deals"
+  add_foreign_key "users", "investees"
+  add_foreign_key "users", "investors"
+end

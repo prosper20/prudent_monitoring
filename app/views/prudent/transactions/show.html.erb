@@ -1,0 +1,66 @@
+<% content_for :title, @deal.reference %>
+
+<div class="mb-6">
+  <%= link_to "← Transactions", prudent_transactions_path, class: "text-sm text-gray-500 hover:underline" %>
+  <div class="flex items-center justify-between mt-2">
+    <h1 class="text-xl font-semibold"><%= @deal.reference %> &middot; <%= @deal.commodity %></h1>
+    <% if @deal.procurement_shortfall? %>
+      <%= status_badge("Procurement shortfall", :red) %>
+    <% else %>
+      <%= status_badge(@deal.status.capitalize, :gray) %>
+    <% end %>
+  </div>
+  <p class="text-sm text-gray-500 mt-1">
+    <%= @deal.investee.name %> &middot; financed by <%= @deal.investor.name %>
+  </p>
+</div>
+
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+  <div class="bg-white border border-gray-200 rounded-lg p-4">
+    <p class="text-xs text-gray-500">Capital deployed</p>
+    <p class="text-lg font-semibold mt-1"><%= naira(@deal.capital_deployed) %></p>
+  </div>
+  <div class="bg-white border border-gray-200 rounded-lg p-4">
+    <p class="text-xs text-gray-500">Principal repaid</p>
+    <p class="text-lg font-semibold mt-1"><%= naira(@deal.principal_repaid) %></p>
+  </div>
+  <div class="bg-white border border-gray-200 rounded-lg p-4">
+    <p class="text-xs text-gray-500">Outstanding exposure</p>
+    <p class="text-lg font-semibold mt-1"><%= naira(@deal.outstanding_exposure) %></p>
+  </div>
+  <div class="bg-white border border-gray-200 rounded-lg p-4">
+    <p class="text-xs text-gray-500">Procurement deviation</p>
+    <p class="text-lg font-semibold mt-1">
+      <%= @deal.procurement_deviation ? "#{@deal.procurement_deviation}%" : "—" %>
+    </p>
+  </div>
+</div>
+
+<div class="grid md:grid-cols-2 gap-6">
+  <div class="bg-white border border-gray-200 rounded-lg p-5">
+    <h2 class="font-semibold mb-3">Commercial activity</h2>
+    <dl class="text-sm space-y-2">
+      <div class="flex justify-between"><dt class="text-gray-500">Activity</dt><dd><%= @deal.commercial_activity || "—" %></dd></div>
+      <div class="flex justify-between"><dt class="text-gray-500">Expected volume</dt><dd><%= @deal.expected_procurement_volume || "—" %> <%= @deal.unit %></dd></div>
+      <div class="flex justify-between"><dt class="text-gray-500">Verified volume</dt><dd><%= @deal.actual_procurement_volume || "—" %> <%= @deal.unit %></dd></div>
+      <div class="flex justify-between"><dt class="text-gray-500">Deviation threshold</dt><dd><%= @deal.deviation_threshold %>%</dd></div>
+      <div class="flex justify-between"><dt class="text-gray-500">Timeline</dt><dd><%= @deal.started_on || "—" %> → <%= @deal.expected_completion_on || "—" %></dd></div>
+    </dl>
+  </div>
+
+  <div class="bg-white border border-gray-200 rounded-lg p-5">
+    <h2 class="font-semibold mb-3">Milestones</h2>
+    <% if @deal.milestones.any? %>
+      <ul class="text-sm space-y-2">
+        <% @deal.milestones.order(:target_date).each do |m| %>
+          <li class="flex items-center justify-between">
+            <span><%= m.name %> <span class="text-gray-400">(<%= m.target_date || "no date" %>)</span></span>
+            <%= status_badge(m.status.humanize, m.achieved? ? :green : (m.missed? ? :red : :gray)) %>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p class="text-sm text-gray-500">No milestones recorded.</p>
+    <% end %>
+  </div>
+</div>

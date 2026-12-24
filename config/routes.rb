@@ -1,14 +1,26 @@
 Rails.application.routes.draw do
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
+  get "sign_in", to: "sessions#new"
+  post "sign_in", to: "sessions#create"
+  delete "sign_out", to: "sessions#destroy"
 
-  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
-  # Can be used by load balancers and uptime monitors to verify that the app is live.
+  namespace :prudent do
+    get "/", to: "dashboard#index", as: :root
+    resources :transactions, only: %i[index show]
+  end
+
+  # Investor/Investee are model names, so the portal controllers live in
+  # non-colliding modules while keeping clean /investor and /investee URLs.
+  namespace :investor, module: "investor_portal" do
+    get "/", to: "dashboard#index", as: :root
+    resources :transactions, only: %i[index show]
+  end
+
+  namespace :investee, module: "investee_portal" do
+    get "/", to: "dashboard#index", as: :root
+    resources :transactions, only: %i[index show]
+  end
+
   get "up" => "rails/health#show", as: :rails_health_check
 
-  # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
-  # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
-  # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
-
-  # Defines the root path route ("/")
-  # root "posts#index"
+  root "home#index"
 end
