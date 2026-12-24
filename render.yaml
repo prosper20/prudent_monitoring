@@ -11,6 +11,10 @@ services:
         sync: false
       - key: DATABASE_URL
         sync: false
+      - key: COMMODITY_API_KEY
+        sync: false
+      - key: CLOUDINARY_URL
+        sync: false
       - key: RAILS_ENV
         value: production
       - key: WEB_CONCURRENCY
