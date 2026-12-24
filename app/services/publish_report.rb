@@ -17,6 +17,7 @@ class PublishReport
     ApplicationRecord.transaction do
       @report.update!(status: :published, published_at: Time.current, verified_by: @verified_by)
       apply_verified_metrics
+      EvaluateRisk.call(@report.deal)
     end
 
     @report

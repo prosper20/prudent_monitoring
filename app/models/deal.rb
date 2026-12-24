@@ -10,6 +10,7 @@ class Deal < ApplicationRecord
   has_many :repayments, dependent: :destroy
   has_many :milestones, dependent: :destroy
   has_many :monitoring_reports, dependent: :destroy
+  has_many :risk_alerts, dependent: :destroy
 
   enum :status, { active: 0, completed: 1, defaulted: 2 }
 

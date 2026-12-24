@@ -59,8 +59,12 @@ deal_meridian = Deal.create!(
 deal_meridian.repayments.create!(amount: 10_000_000, recorded_on: Date.new(2026, 11, 20), note: "First tranche")
 deal_meridian.milestones.create!(name: "Extraction target", target_date: Date.new(2027, 2, 1), status: :in_progress)
 
+# Run automated risk evaluation so the Alpha procurement shortfall is flagged.
+[ deal_alpha, deal_horizon, deal_meridian ].each { |deal| EvaluateRisk.call(deal) }
+
 puts "Seed complete:"
 puts "  Investor A exposure: #{investor_a.outstanding_exposure.to_i} (expected 130,000,000)"
 puts "  Investor B exposure: #{investor_b.outstanding_exposure.to_i} (expected 50,000,000)"
 puts "  Alpha outstanding:   #{deal_alpha.outstanding_exposure.to_i} (expected 80,000,000)"
+puts "  Alpha open alerts:   #{deal_alpha.risk_alerts.open.count} (expected 1 — procurement shortfall)"
 puts "  Logins: admin@prudent.test / investor.a@prudent.test / investor.b@prudent.test / alpha@prudent.test (password: #{PASSWORD})"

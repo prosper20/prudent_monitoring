@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_24_123406) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_24_145714) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -113,6 +113,21 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_123406) do
     t.index ["deal_id"], name: "index_repayments_on_deal_id"
   end
 
+  create_table "risk_alerts", force: :cascade do |t|
+    t.bigint "deal_id", null: false
+    t.string "category", null: false
+    t.string "title", null: false
+    t.text "description"
+    t.integer "severity", default: 1, null: false
+    t.integer "source", default: 0, null: false
+    t.integer "status", default: 0, null: false
+    t.datetime "resolved_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["deal_id", "category", "status"], name: "index_risk_alerts_on_deal_id_and_category_and_status"
+    t.index ["deal_id"], name: "index_risk_alerts_on_deal_id"
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "name", null: false
     t.string "email", null: false
@@ -144,6 +159,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_123406) do
   add_foreign_key "milestones", "deals"
   add_foreign_key "monitoring_reports", "deals"
   add_foreign_key "repayments", "deals"
+  add_foreign_key "risk_alerts", "deals"
   add_foreign_key "users", "investees"
   add_foreign_key "users", "investors"
 end

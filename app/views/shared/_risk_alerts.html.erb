@@ -1,0 +1,23 @@
+<div class="bg-white border border-gray-200 rounded-lg p-5">
+  <h2 class="font-semibold mb-3">Risk alerts</h2>
+  <% alerts = deal.risk_alerts.order(status: :asc, created_at: :desc) %>
+  <% if alerts.any? %>
+    <ul class="space-y-3">
+      <% alerts.each do |alert| %>
+        <li class="border border-gray-100 rounded-md p-3">
+          <div class="flex items-center justify-between">
+            <span class="font-medium text-sm"><%= alert.title %></span>
+            <span class="flex items-center gap-2">
+              <%= status_badge(alert.severity.capitalize, alert.high? ? :red : (alert.medium? ? :amber : :gray)) %>
+              <%= alert.open? ? status_badge("Open", :red) : status_badge("Resolved", :green) %>
+            </span>
+          </div>
+          <p class="text-sm text-gray-600 mt-1"><%= alert.description %></p>
+          <p class="text-xs text-gray-400 mt-1"><%= alert.source.capitalize %> &middot; <%= alert.created_at.to_fs(:long) %></p>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p class="text-sm text-gray-500">No risk alerts.</p>
+  <% end %>
+</div>
