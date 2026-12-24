@@ -16,6 +16,7 @@ Deal.delete_all
 User.delete_all
 Investor.delete_all
 Investee.delete_all
+CommodityPrice.delete_all
 
 # --- Investors & Investees ---
 investor_a = Investor.create!(name: "Investor A", contact_email: "investor.a@example.com")
@@ -66,6 +67,9 @@ deal_meridian.milestones.create!(name: "Extraction target", target_date: Date.ne
 
 # Run automated risk evaluation so the Alpha procurement shortfall is flagged.
 [ deal_alpha, deal_horizon, deal_meridian ].each { |deal| EvaluateRisk.call(deal) }
+
+# Fetch an initial set of commodity prices (live where available, else simulated).
+FetchCommodityPrices.call
 
 puts "Seed complete:"
 puts "  Investor A exposure: #{investor_a.outstanding_exposure.to_i} (expected 130,000,000)"

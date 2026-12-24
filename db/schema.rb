@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_24_150429) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_24_183859) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -40,6 +40,21 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_150429) do
     t.bigint "blob_id", null: false
     t.string "variation_digest", null: false
     t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
+  end
+
+  create_table "commodity_prices", force: :cascade do |t|
+    t.string "commodity", null: false
+    t.string "name"
+    t.decimal "price", precision: 15, scale: 4, null: false
+    t.string "currency", default: "USD", null: false
+    t.string "unit"
+    t.string "source", null: false
+    t.boolean "simulated", default: false, null: false
+    t.decimal "change_24h_percent", precision: 8, scale: 4
+    t.datetime "fetched_at", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["commodity", "fetched_at"], name: "index_commodity_prices_on_commodity_and_fetched_at"
   end
 
   create_table "deals", force: :cascade do |t|
