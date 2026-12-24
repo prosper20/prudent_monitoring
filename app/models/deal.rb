@@ -2,11 +2,14 @@
 # avoid clashing with ActiveRecord's reserved `transaction`; shown as
 # "Transaction" throughout the UI, per the product brief.
 class Deal < ApplicationRecord
+  has_paper_trail
+
   belongs_to :investor
   belongs_to :investee
 
   has_many :repayments, dependent: :destroy
   has_many :milestones, dependent: :destroy
+  has_many :monitoring_reports, dependent: :destroy
 
   enum :status, { active: 0, completed: 1, defaulted: 2 }
 

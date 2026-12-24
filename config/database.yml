@@ -53,8 +53,7 @@ test:
 # Read https://guides.rubyonrails.org/configuring.html#configuring-a-database
 # for a full overview on how database connection configuration can be specified.
 #
+# Production connects via DATABASE_URL (e.g. Neon, Render Postgres, Azure).
 production:
   <<: *default
-  database: prudent_monitoring_production
-  username: prudent_monitoring
-  password: <%= ENV["PRUDENT_MONITORING_DATABASE_PASSWORD"] %>
+  url: <%= ENV["DATABASE_URL"] %>
