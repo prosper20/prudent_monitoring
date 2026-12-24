@@ -49,4 +49,8 @@ class Deal < ApplicationRecord
   def latest_price
     CommodityPrice.latest_for(commodity_slug)
   end
+
+  def price_history
+    CommodityPrice.where(commodity: commodity_slug).order(fetched_at: :asc)
+  end
 end

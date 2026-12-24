@@ -68,7 +68,20 @@ deal_meridian.milestones.create!(name: "Extraction target", target_date: Date.ne
 # Run automated risk evaluation so the Alpha procurement shortfall is flagged.
 [ deal_alpha, deal_horizon, deal_meridian ].each { |deal| EvaluateRisk.call(deal) }
 
-# Fetch an initial set of commodity prices (live where available, else simulated).
+# Backfill ~30 days of simulated price history (for trend charts) on the
+# transaction commodities, then fetch the current prices.
+%w[sesame soybeans lithium].each do |slug|
+  meta = FetchCommodityPrices::CATALOG[slug]
+  price = meta[:base].to_f
+  30.downto(1).each do |days_ago|
+    price *= 1 + (rand - 0.48) * 0.03
+    CommodityPrice.create!(
+      commodity: slug, name: meta[:name], price: price.round(2), currency: "USD",
+      unit: meta[:unit], source: "Simulated", simulated: true, fetched_at: days_ago.days.ago
+    )
+  end
+end
+
 FetchCommodityPrices.call
 
 puts "Seed complete:"

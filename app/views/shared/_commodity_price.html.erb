@@ -26,6 +26,15 @@
       Source: <%= price.source %> &middot; last updated <%= price.fetched_at.to_fs(:long) %>
       <% if price.simulated %><br>Simulated data — live pricing unavailable for this commodity.<% end %>
     </p>
+
+    <% history = deal.price_history %>
+    <% if history.many? %>
+      <div class="mt-4">
+        <p class="text-xs text-gray-400 mb-1">Price trend</p>
+        <%= line_chart history.map { |p| [p.fetched_at.to_date.to_s, p.price] },
+              height: "220px", colors: ["#4f46e5"], points: false, curve: true %>
+      </div>
+    <% end %>
   <% else %>
     <p class="text-sm text-gray-500">Market data unavailable for <%= deal.commodity %>.</p>
   <% end %>
