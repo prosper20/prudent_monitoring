@@ -48,6 +48,25 @@
     </dl>
   </div>
 
+  <div class="bg-white border border-gray-200 rounded-lg p-5 md:col-span-2">
+    <div class="flex items-center justify-between mb-3">
+      <h2 class="font-semibold">Monitoring reports</h2>
+      <%= link_to "New report", new_prudent_transaction_report_path(@deal), class: "text-sm text-blue-600 hover:underline" %>
+    </div>
+    <% if @deal.monitoring_reports.any? %>
+      <ul class="text-sm divide-y divide-gray-100">
+        <% @deal.monitoring_reports.order(created_at: :desc).each do |report| %>
+          <li class="py-2 flex items-center justify-between">
+            <%= link_to report.title, prudent_transaction_report_path(@deal, report), class: "text-blue-600 hover:underline" %>
+            <%= report.published? ? status_badge("Published", :green) : status_badge("Draft", :amber) %>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p class="text-sm text-gray-500">No reports yet.</p>
+    <% end %>
+  </div>
+
   <div class="bg-white border border-gray-200 rounded-lg p-5">
     <h2 class="font-semibold mb-3">Milestones</h2>
     <% if @deal.milestones.any? %>

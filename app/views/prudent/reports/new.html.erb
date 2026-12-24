@@ -1,0 +1,46 @@
+<% content_for :title, "New monitoring report" %>
+
+<div class="max-w-2xl">
+  <%= link_to "← #{@deal.reference}", prudent_transaction_path(@deal), class: "text-sm text-gray-500 hover:underline" %>
+  <h1 class="text-xl font-semibold mt-2 mb-6">New monitoring report</h1>
+
+  <%= form_with model: @report, url: prudent_transaction_reports_path(@deal), method: :post, class: "bg-white border border-gray-200 rounded-lg p-6 space-y-4" do |f| %>
+    <% if @report.errors.any? %>
+      <div class="rounded-md bg-red-50 border border-red-200 text-red-800 px-4 py-2 text-sm">
+        <%= @report.errors.full_messages.to_sentence %>
+      </div>
+    <% end %>
+
+    <div>
+      <%= f.label :title, class: "block text-sm font-medium mb-1" %>
+      <%= f.text_field :title, class: "w-full rounded-md border border-gray-300 px-3 py-2 text-sm" %>
+    </div>
+
+    <div>
+      <%= f.label :observations, class: "block text-sm font-medium mb-1" %>
+      <%= f.text_area :observations, rows: 3, class: "w-full rounded-md border border-gray-300 px-3 py-2 text-sm" %>
+    </div>
+
+    <div>
+      <%= f.label :findings, class: "block text-sm font-medium mb-1" %>
+      <%= f.text_area :findings, rows: 3, class: "w-full rounded-md border border-gray-300 px-3 py-2 text-sm" %>
+    </div>
+
+    <div>
+      <%= f.label :reported_actual_volume, "Verified procurement volume (#{@deal.unit})", class: "block text-sm font-medium mb-1" %>
+      <%= f.number_field :reported_actual_volume, step: :any, class: "w-full rounded-md border border-gray-300 px-3 py-2 text-sm" %>
+      <p class="text-xs text-gray-500 mt-1">Applied to the deal's verified metrics only when the report is published.</p>
+    </div>
+
+    <div>
+      <%= f.label :evidence, "Supporting evidence", class: "block text-sm font-medium mb-1" %>
+      <%= f.file_field :evidence, multiple: true, class: "block w-full text-sm text-gray-600" %>
+      <p class="text-xs text-gray-500 mt-1">Documents, photographs or inspection reports.</p>
+    </div>
+
+    <div class="flex items-center gap-3 pt-2">
+      <%= f.submit "Save draft", class: "rounded-md bg-gray-900 text-white px-4 py-2 text-sm font-medium hover:bg-gray-800 cursor-pointer" %>
+      <%= link_to "Cancel", prudent_transaction_path(@deal), class: "text-sm text-gray-500 hover:underline" %>
+    </div>
+  <% end %>
+</div>

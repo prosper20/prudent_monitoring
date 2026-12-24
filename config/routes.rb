@@ -5,7 +5,11 @@ Rails.application.routes.draw do
 
   namespace :prudent do
     get "/", to: "dashboard#index", as: :root
-    resources :transactions, only: %i[index show]
+    resources :transactions, only: %i[index show] do
+      resources :reports, only: %i[new create show] do
+        patch :publish, on: :member
+      end
+    end
   end
 
   # Investor/Investee are model names, so the portal controllers live in

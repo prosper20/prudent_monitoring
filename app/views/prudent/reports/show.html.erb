@@ -1,0 +1,65 @@
+<% content_for :title, @report.title %>
+
+<div class="max-w-3xl">
+  <%= link_to "← #{@deal.reference}", prudent_transaction_path(@deal), class: "text-sm text-gray-500 hover:underline" %>
+
+  <div class="flex items-center justify-between mt-2 mb-6">
+    <h1 class="text-xl font-semibold"><%= @report.title %></h1>
+    <% if @report.published? %>
+      <%= status_badge("Published", :green) %>
+    <% else %>
+      <%= status_badge("Draft", :amber) %>
+    <% end %>
+  </div>
+
+  <div class="bg-white border border-gray-200 rounded-lg p-6 space-y-4">
+    <div>
+      <h2 class="text-sm font-medium text-gray-500">Observations</h2>
+      <p class="text-sm mt-1 whitespace-pre-line"><%= @report.observations.presence || "—" %></p>
+    </div>
+    <div>
+      <h2 class="text-sm font-medium text-gray-500">Findings</h2>
+      <p class="text-sm mt-1 whitespace-pre-line"><%= @report.findings.presence || "—" %></p>
+    </div>
+    <div>
+      <h2 class="text-sm font-medium text-gray-500">Verified procurement volume</h2>
+      <p class="text-sm mt-1"><%= @report.reported_actual_volume ? "#{@report.reported_actual_volume} #{@deal.unit}" : "—" %></p>
+    </div>
+    <% if @report.published? %>
+      <p class="text-xs text-gray-500">Verified by <%= @report.verified_by %> on <%= @report.published_at.to_fs(:long) %></p>
+    <% end %>
+  </div>
+
+  <div class="bg-white border border-gray-200 rounded-lg p-6 mt-6">
+    <h2 class="font-semibold mb-3">Evidence</h2>
+    <% if @report.evidence.attached? %>
+      <ul class="text-sm space-y-2">
+        <% @report.evidence.each do |file| %>
+          <li>
+            <%= link_to file.filename, rails_blob_path(file, disposition: "attachment"), class: "text-blue-600 hover:underline" %>
+            <span class="text-gray-400">(<%= number_to_human_size(file.byte_size) %>)</span>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p class="text-sm text-gray-500">No evidence attached.</p>
+    <% end %>
+  </div>
+
+  <% unless @report.published? %>
+    <div class="mt-6">
+      <%= button_to "Verify & publish report", publish_prudent_transaction_report_path(@deal, @report),
+            method: :patch, class: "rounded-md bg-green-600 text-white px-4 py-2 text-sm font-medium hover:bg-green-700 cursor-pointer" %>
+      <p class="text-xs text-gray-500 mt-2">Publishing makes this report visible to the investor and investee and updates verified metrics.</p>
+    </div>
+  <% end %>
+
+  <div class="bg-white border border-gray-200 rounded-lg p-6 mt-6">
+    <h2 class="font-semibold mb-3">History</h2>
+    <ul class="text-sm space-y-1">
+      <% @report.versions.each do |version| %>
+        <li class="text-gray-600"><%= version.event.capitalize %> &middot; <%= version.created_at.to_fs(:long) %></li>
+      <% end %>
+    </ul>
+  </div>
+</div>
