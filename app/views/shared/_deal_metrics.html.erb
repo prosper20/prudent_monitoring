@@ -1,0 +1,18 @@
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+  <div class="bg-white border border-gray-200 rounded-lg p-4">
+    <p class="text-xs text-gray-500">Capital deployed</p>
+    <p class="text-lg font-semibold mt-1"><%= naira(deal.capital_deployed) %></p>
+  </div>
+  <div class="bg-white border border-gray-200 rounded-lg p-4">
+    <p class="text-xs text-gray-500">Principal repaid</p>
+    <p class="text-lg font-semibold mt-1"><%= naira(deal.principal_repaid) %></p>
+  </div>
+  <div class="bg-white border border-gray-200 rounded-lg p-4">
+    <p class="text-xs text-gray-500">Outstanding exposure</p>
+    <p class="text-lg font-semibold mt-1"><%= naira(deal.outstanding_exposure) %></p>
+  </div>
+  <div class="bg-white border border-gray-200 rounded-lg p-4">
+    <p class="text-xs text-gray-500">Procurement deviation</p>
+    <p class="text-lg font-semibold mt-1"><%= deal.procurement_deviation ? "#{deal.procurement_deviation}%" : "—" %></p>
+  </div>
+</div>

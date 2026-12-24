@@ -1,0 +1,15 @@
+<div class="bg-white border border-gray-200 rounded-lg p-5">
+  <h2 class="font-semibold mb-3">Milestones</h2>
+  <% if deal.milestones.any? %>
+    <ul class="text-sm space-y-2">
+      <% deal.milestones.order(:target_date).each do |m| %>
+        <li class="flex items-center justify-between">
+          <span><%= m.name %> <span class="text-gray-400">(<%= m.target_date || "no date" %>)</span></span>
+          <%= status_badge(m.status.humanize, m.achieved? ? :green : (m.missed? ? :red : :gray)) %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p class="text-sm text-gray-500">No milestones recorded.</p>
+  <% end %>
+</div>

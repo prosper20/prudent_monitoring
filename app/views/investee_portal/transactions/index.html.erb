@@ -1,0 +1,3 @@
+<% content_for :title, "My transactions" %>
+<h1 class="text-xl font-semibold mb-6">My transactions</h1>
+<%= render "shared/transactions_table", deals: @deals, portal: "investee" %>

@@ -1,0 +1,38 @@
+<div class="bg-white border border-gray-200 rounded-lg overflow-hidden">
+  <table class="w-full text-sm">
+    <thead class="bg-gray-50 text-left text-gray-500">
+      <tr>
+        <th class="px-4 py-3 font-medium">Reference</th>
+        <th class="px-4 py-3 font-medium"><%= portal == "investee" ? "Investor" : "Investee" %></th>
+        <th class="px-4 py-3 font-medium">Commodity</th>
+        <th class="px-4 py-3 font-medium text-right">Deployed</th>
+        <th class="px-4 py-3 font-medium text-right">Outstanding</th>
+        <th class="px-4 py-3 font-medium">Status</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-gray-100">
+      <% deals.each do |deal| %>
+        <tr class="hover:bg-gray-50">
+          <td class="px-4 py-3">
+            <%= link_to deal.reference, public_send("#{portal}_transaction_path", deal), class: "text-blue-600 font-medium hover:underline" %>
+          </td>
+          <td class="px-4 py-3"><%= portal == "investee" ? deal.investor.name : deal.investee.name %></td>
+          <td class="px-4 py-3"><%= deal.commodity %></td>
+          <td class="px-4 py-3 text-right"><%= naira(deal.capital_deployed) %></td>
+          <td class="px-4 py-3 text-right font-medium"><%= naira(deal.outstanding_exposure) %></td>
+          <td class="px-4 py-3">
+            <% if deal.procurement_shortfall? %>
+              <%= status_badge("At risk", :red) %>
+            <% else %>
+              <%= status_badge(deal.status.capitalize, :gray) %>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <% if deals.empty? %>
+    <p class="px-4 py-6 text-sm text-gray-500">No transactions yet.</p>
+  <% end %>
+</div>
