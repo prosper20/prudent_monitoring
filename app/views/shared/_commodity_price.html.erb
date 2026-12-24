@@ -24,7 +24,7 @@
 
     <p class="text-xs text-gray-400 mt-2">
       Source: <%= price.source %> &middot; last updated <%= price.fetched_at.to_fs(:long) %>
-      <% if price.simulated %><br>Simulated data — live pricing unavailable for this commodity.<% end %>
+      <% if price.simulated %><br>Simulated data - live pricing unavailable for this commodity.<% end %>
     </p>
 
     <% history = deal.price_history %>

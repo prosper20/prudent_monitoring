@@ -21,13 +21,13 @@ app/controllers/investee_portal/  read-only, scoped to own business
 app/services/                     PublishReport, RecordRepayment, EvaluateRisk, FetchCommodityPrices
 app/finders/                      TransactionsFor, PublishedReports
 app/forms/                        TransactionForm (deal + milestones)
-app/policies/                     Pundit — the access-control layer
+app/policies/                     Pundit - the access-control layer
 ```
 
 **Access control** is enforced in one place: `DealPolicy::Scope`, surfaced through the
 `TransactionsFor` finder. Prudent sees everything; an investor sees only deals for their
 investor; an investee only deals for their business. Investors cannot see each other's
-data, and an investee cannot revoke an investor's access (there is no such action — access
+data, and an investee cannot revoke an investor's access (there is no such action - access
 is contractual). Each portal's `show` action also re-authorizes the individual record.
 
 **Draft vs published.** Monitoring reports are draft by default and invisible to investors
@@ -36,7 +36,7 @@ that promotes a report's verified volume onto the deal, so unverified data never
 verified metrics. PaperTrail records creation, verification and amendments.
 
 **Dynamic calculations.** Outstanding exposure, principal repaid and procurement deviation
-are always derived from the underlying records (repayments, volumes) — never stored.
+are always derived from the underlying records (repayments, volumes) - never stored.
 
 **Automated risk.** `EvaluateRisk` flags a procurement shortfall when the deviation exceeds
 the deal's threshold. It is idempotent (no duplicate alerts) and auto-resolves when the
@@ -44,7 +44,7 @@ shortfall clears. It runs on report publish, on repayment and at seed time.
 
 ## External data sources
 
-- **API Ninjas Commodity Price API** — live daily prices for gold, silver, WTI and Brent
+- **API Ninjas Commodity Price API** - live daily prices for gold, silver, WTI and Brent
   crude (the free plan's coverage), shown with exchange, currency, unit, 24h change and a
   last-updated timestamp.
 - The transaction commodities (sesame, soybeans, lithium) are not covered by the free plan,
@@ -71,9 +71,9 @@ _<!-- Fill in your actual hours here, e.g. ~10 hours across the build. -->_
   brief's language.
 - **Investor/Investee portal modules** are `investor_portal` / `investee_portal` because the
   model names `Investor` / `Investee` occupy those constants. URLs stay `/investor`, `/investee`.
-- **Repayments are records, not a column** — outstanding exposure is recomputed, giving a
+- **Repayments are records, not a column** - outstanding exposure is recomputed, giving a
   full repayment history for free.
-- **has_secure_password over Devise** — fewer moving parts, easier to reason about and explain.
+- **has_secure_password over Devise** - fewer moving parts, easier to reason about and explain.
 - **Simulated pricing is explicit**, never disguised as live data.
 
 ## Known limitations
@@ -81,7 +81,7 @@ _<!-- Fill in your actual hours here, e.g. ~10 hours across the build. -->_
 - Free API Ninjas plan covers only metals/crude, so the sample commodities use simulated prices.
 - Seed data resets on first deploy; there is no admin UI for managing users or editing deals
   after creation (create-only for transactions).
-- No background jobs — commodity prices refresh via the `commodity:refresh` rake task, not a schedule.
+- No background jobs - commodity prices refresh via the `commodity:refresh` rake task, not a schedule.
 - Minimal test coverage focused on critical workflows (models, services, access control).
 
 ## To make production-ready

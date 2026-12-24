@@ -15,15 +15,15 @@
   <div class="bg-white border border-gray-200 rounded-lg p-6 space-y-4">
     <div>
       <h2 class="text-sm font-medium text-gray-500">Observations</h2>
-      <p class="text-sm mt-1 whitespace-pre-line"><%= @report.observations.presence || "—" %></p>
+      <p class="text-sm mt-1 whitespace-pre-line"><%= @report.observations.presence || "-" %></p>
     </div>
     <div>
       <h2 class="text-sm font-medium text-gray-500">Findings</h2>
-      <p class="text-sm mt-1 whitespace-pre-line"><%= @report.findings.presence || "—" %></p>
+      <p class="text-sm mt-1 whitespace-pre-line"><%= @report.findings.presence || "-" %></p>
     </div>
     <div>
       <h2 class="text-sm font-medium text-gray-500">Verified procurement volume</h2>
-      <p class="text-sm mt-1"><%= @report.reported_actual_volume ? "#{@report.reported_actual_volume} #{@deal.unit}" : "—" %></p>
+      <p class="text-sm mt-1"><%= @report.reported_actual_volume ? "#{@report.reported_actual_volume} #{@deal.unit}" : "-" %></p>
     </div>
     <% if @report.published? %>
       <p class="text-xs text-gray-500">Verified by <%= @report.verified_by %> on <%= @report.published_at.to_fs(:long) %></p>

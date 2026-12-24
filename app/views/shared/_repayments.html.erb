@@ -8,7 +8,7 @@
           <span>
             <span class="font-medium"><%= naira(repayment.amount) %></span>
             <span class="text-gray-400">&middot; <%= repayment.recorded_on %></span>
-            <% if repayment.note.present? %><span class="text-gray-500">— <%= repayment.note %></span><% end %>
+            <% if repayment.note.present? %><span class="text-gray-500">- <%= repayment.note %></span><% end %>
           </span>
         </li>
       <% end %>

@@ -34,9 +34,9 @@ Visit http://localhost:3000.
 
 Copy `.env.example` to `.env` (git-ignored) to configure optional settings:
 
-- `DATABASE_URL` — point development at a remote Postgres (e.g. Neon). Leave unset for local Docker.
-- `COMMODITY_API_KEY` — [API Ninjas](https://api-ninjas.com) key for live commodity prices. Without it, prices are clearly-labelled simulated data.
-- `CLOUDINARY_URL` — Cloudinary credentials for persistent evidence uploads. Without it, uploads use local disk.
+- `DATABASE_URL` - point development at a remote Postgres (e.g. Neon). Leave unset for local Docker.
+- `COMMODITY_API_KEY` - [API Ninjas](https://api-ninjas.com) key for live commodity prices. Without it, prices are clearly-labelled simulated data.
+- `CLOUDINARY_URL` - Cloudinary credentials for persistent evidence uploads. Without it, uploads use local disk.
 
 ## Test credentials
 
