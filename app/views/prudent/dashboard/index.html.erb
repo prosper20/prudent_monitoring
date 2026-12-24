@@ -1,3 +1,23 @@
 <% content_for :title, "Prudent Dashboard" %>
-<h1 class="text-xl font-semibold mb-4">Prudent Management</h1>
-<p class="text-sm text-gray-600"><%= link_to "View all transactions", prudent_transactions_path, class: "text-blue-600 hover:underline" %></p>
+
+<h1 class="text-xl font-semibold mb-6">Prudent Management</h1>
+
+<div class="mb-6">
+  <%= render "shared/stat_cards", cards: [
+        { label: "Capital deployed", value: naira(@total_deployed) },
+        { label: "Outstanding exposure", value: naira(@total_outstanding) },
+        { label: "Open risk alerts", value: @open_alerts.size },
+        { label: "Draft reports", value: @draft_reports }
+      ] %>
+</div>
+
+<div class="mb-6">
+  <%= render "shared/market_prices", prices: @market_prices %>
+</div>
+
+<div class="mb-6">
+  <%= render "shared/portfolio_alerts", alerts: @open_alerts, portal: "prudent" %>
+</div>
+
+<h2 class="font-semibold mb-3">Transactions</h2>
+<%= render "shared/transactions_table", deals: @deals, portal: "prudent" %>

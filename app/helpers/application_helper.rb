@@ -3,6 +3,22 @@ module ApplicationHelper
     number_to_currency(amount, unit: "₦", precision: 0)
   end
 
+  def portal_root_path
+    case current_user&.role
+    when "prudent"  then prudent_root_path
+    when "investor" then investor_root_path
+    when "investee" then investee_root_path
+    end
+  end
+
+  def portal_transactions_path
+    case current_user&.role
+    when "prudent"  then prudent_transactions_path
+    when "investor" then investor_transactions_path
+    when "investee" then investee_transactions_path
+    end
+  end
+
   def status_badge(text, color)
     classes = {
       green: "bg-green-100 text-green-800",
