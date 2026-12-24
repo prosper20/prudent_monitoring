@@ -5,7 +5,7 @@ Rails.application.routes.draw do
 
   namespace :prudent do
     get "/", to: "dashboard#index", as: :root
-    resources :transactions, only: %i[index show] do
+    resources :transactions, only: %i[index show new create] do
       resources :reports, only: %i[new create show] do
         patch :publish, on: :member
       end

@@ -1,3 +1,7 @@
 <% content_for :title, "Transactions" %>
-<h1 class="text-xl font-semibold mb-6">Transactions</h1>
+<div class="flex items-center justify-between mb-6">
+  <h1 class="text-xl font-semibold">Transactions</h1>
+  <%= link_to "New transaction", new_prudent_transaction_path,
+        class: "rounded-md bg-gray-900 text-white px-4 py-2 text-sm font-medium hover:bg-gray-800" %>
+</div>
 <%= render "shared/transactions_table", deals: @deals, portal: "prudent" %>

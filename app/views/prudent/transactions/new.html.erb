@@ -1,0 +1,98 @@
+<% content_for :title, "New transaction" %>
+
+<div class="max-w-2xl">
+  <%= link_to "← Transactions", prudent_transactions_path, class: "text-sm text-gray-500 hover:underline" %>
+  <h1 class="text-xl font-semibold mt-2 mb-6">New transaction</h1>
+
+  <%= form_with model: @form, url: prudent_transactions_path, scope: :transaction_form, method: :post,
+        class: "bg-white border border-gray-200 rounded-lg p-6 space-y-4" do |f| %>
+    <% if @form.errors.any? %>
+      <div class="rounded-md bg-red-50 border border-red-200 text-red-800 px-4 py-2 text-sm">
+        <%= @form.errors.full_messages.to_sentence %>
+      </div>
+    <% end %>
+
+    <div class="grid grid-cols-2 gap-4">
+      <div>
+        <%= f.label :investee_id, "Investee", class: "block text-sm font-medium mb-1" %>
+        <%= f.collection_select :investee_id, @investees, :id, :name, { prompt: "Select investee" },
+              class: "w-full rounded-md border border-gray-300 px-3 py-2 text-sm" %>
+      </div>
+      <div>
+        <%= f.label :investor_id, "Investor", class: "block text-sm font-medium mb-1" %>
+        <%= f.collection_select :investor_id, @investors, :id, :name, { prompt: "Select investor" },
+              class: "w-full rounded-md border border-gray-300 px-3 py-2 text-sm" %>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-4">
+      <div>
+        <%= f.label :reference, class: "block text-sm font-medium mb-1" %>
+        <%= f.text_field :reference, class: "w-full rounded-md border border-gray-300 px-3 py-2 text-sm" %>
+      </div>
+      <div>
+        <%= f.label :commodity, class: "block text-sm font-medium mb-1" %>
+        <%= f.text_field :commodity, class: "w-full rounded-md border border-gray-300 px-3 py-2 text-sm" %>
+      </div>
+    </div>
+
+    <div>
+      <%= f.label :commercial_activity, class: "block text-sm font-medium mb-1" %>
+      <%= f.text_field :commercial_activity, class: "w-full rounded-md border border-gray-300 px-3 py-2 text-sm" %>
+    </div>
+
+    <div class="grid grid-cols-2 gap-4">
+      <div>
+        <%= f.label :capital_deployed, "Capital deployed (₦)", class: "block text-sm font-medium mb-1" %>
+        <%= f.number_field :capital_deployed, step: :any, class: "w-full rounded-md border border-gray-300 px-3 py-2 text-sm" %>
+      </div>
+      <div>
+        <%= f.label :unit, class: "block text-sm font-medium mb-1" %>
+        <%= f.text_field :unit, placeholder: "metric tonnes", class: "w-full rounded-md border border-gray-300 px-3 py-2 text-sm" %>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-3 gap-4">
+      <div>
+        <%= f.label :expected_procurement_volume, "Expected volume", class: "block text-sm font-medium mb-1" %>
+        <%= f.number_field :expected_procurement_volume, step: :any, class: "w-full rounded-md border border-gray-300 px-3 py-2 text-sm" %>
+      </div>
+      <div>
+        <%= f.label :actual_procurement_volume, "Verified volume", class: "block text-sm font-medium mb-1" %>
+        <%= f.number_field :actual_procurement_volume, step: :any, class: "w-full rounded-md border border-gray-300 px-3 py-2 text-sm" %>
+      </div>
+      <div>
+        <%= f.label :deviation_threshold, "Deviation %", class: "block text-sm font-medium mb-1" %>
+        <%= f.number_field :deviation_threshold, step: :any, placeholder: "10", class: "w-full rounded-md border border-gray-300 px-3 py-2 text-sm" %>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-4">
+      <div>
+        <%= f.label :started_on, class: "block text-sm font-medium mb-1" %>
+        <%= f.date_field :started_on, class: "w-full rounded-md border border-gray-300 px-3 py-2 text-sm" %>
+      </div>
+      <div>
+        <%= f.label :expected_completion_on, class: "block text-sm font-medium mb-1" %>
+        <%= f.date_field :expected_completion_on, class: "w-full rounded-md border border-gray-300 px-3 py-2 text-sm" %>
+      </div>
+    </div>
+
+    <div>
+      <p class="text-sm font-medium mb-2">Milestones</p>
+      <% @form.milestones_attributes.each do |milestone| %>
+        <div class="grid grid-cols-2 gap-4 mb-2">
+          <%= text_field_tag "transaction_form[milestones_attributes][][name]", milestone[:name],
+                placeholder: "Milestone name", class: "rounded-md border border-gray-300 px-3 py-2 text-sm" %>
+          <%= date_field_tag "transaction_form[milestones_attributes][][target_date]", milestone[:target_date],
+                class: "rounded-md border border-gray-300 px-3 py-2 text-sm" %>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="flex items-center gap-3 pt-2">
+      <%= f.submit "Create transaction", class: "rounded-md bg-gray-900 text-white px-4 py-2 text-sm font-medium hover:bg-gray-800 cursor-pointer" %>
+      <%= link_to "Cancel", prudent_transactions_path, class: "text-sm text-gray-500 hover:underline" %>
+    </div>
+  <% end %>
+</div>

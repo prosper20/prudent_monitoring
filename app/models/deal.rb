@@ -15,7 +15,8 @@ class Deal < ApplicationRecord
 
   enum :status, { active: 0, completed: 1, defaulted: 2 }
 
-  validates :reference, :commodity, presence: true
+  validates :reference, presence: true, uniqueness: true
+  validates :commodity, presence: true
   validates :capital_deployed, numericality: { greater_than_or_equal_to: 0 }
   validates :deviation_threshold, numericality: { greater_than_or_equal_to: 0 }
 
