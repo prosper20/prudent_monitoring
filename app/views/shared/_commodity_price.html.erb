@@ -1,0 +1,32 @@
+<div class="bg-white border border-gray-200 rounded-lg p-5">
+  <h2 class="font-semibold mb-3">Commodity market price</h2>
+  <% price = deal.latest_price %>
+  <% if price %>
+    <div class="flex items-baseline gap-2 flex-wrap">
+      <span class="text-2xl font-semibold"><%= number_with_delimiter(price.price) %> <%= price.currency %></span>
+      <span class="text-sm text-gray-500">/ <%= price.unit %></span>
+      <% if price.change_24h_percent %>
+        <span class="text-sm <%= price.change_24h_percent.negative? ? "text-red-600" : "text-green-600" %>">
+          <%= price.change_24h_percent.negative? ? "▼" : "▲" %> <%= price.change_24h_percent.abs %>% (24h)
+        </span>
+      <% end %>
+    </div>
+
+    <div class="mt-2 flex items-center gap-2">
+      <% if price.simulated %>
+        <%= status_badge("Simulated", :amber) %>
+      <% elsif price.stale? %>
+        <%= status_badge("Outdated", :amber) %>
+      <% else %>
+        <%= status_badge("Live", :green) %>
+      <% end %>
+    </div>
+
+    <p class="text-xs text-gray-400 mt-2">
+      Source: <%= price.source %> &middot; last updated <%= price.fetched_at.to_fs(:long) %>
+      <% if price.simulated %><br>Simulated data — live pricing unavailable for this commodity.<% end %>
+    </p>
+  <% else %>
+    <p class="text-sm text-gray-500">Market data unavailable for <%= deal.commodity %>.</p>
+  <% end %>
+</div>

@@ -41,4 +41,12 @@ class Deal < ApplicationRecord
     deviation = procurement_deviation
     deviation.present? && deviation > deviation_threshold
   end
+
+  def commodity_slug
+    commodity.to_s.downcase.strip.gsub(/\s+/, "_")
+  end
+
+  def latest_price
+    CommodityPrice.latest_for(commodity_slug)
+  end
 end
