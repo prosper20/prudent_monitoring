@@ -1,0 +1,19 @@
+<div class="bg-white border border-gray-200 rounded-lg p-5">
+  <h2 class="font-semibold mb-3">Principal repayments</h2>
+  <% repayments = deal.repayments.order(recorded_on: :desc) %>
+  <% if repayments.any? %>
+    <ul class="text-sm divide-y divide-gray-100">
+      <% repayments.each do |repayment| %>
+        <li class="py-2 flex items-center justify-between">
+          <span>
+            <span class="font-medium"><%= naira(repayment.amount) %></span>
+            <span class="text-gray-400">&middot; <%= repayment.recorded_on %></span>
+            <% if repayment.note.present? %><span class="text-gray-500">— <%= repayment.note %></span><% end %>
+          </span>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p class="text-sm text-gray-500">No repayments recorded.</p>
+  <% end %>
+</div>

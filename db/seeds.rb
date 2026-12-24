@@ -5,6 +5,11 @@
 PASSWORD = "password"
 
 puts "Clearing existing data..."
+# Children first to satisfy foreign keys. destroy_all on reports purges their
+# attached evidence too.
+Recommendation.delete_all
+RiskAlert.delete_all
+MonitoringReport.destroy_all
 Repayment.delete_all
 Milestone.delete_all
 Deal.delete_all

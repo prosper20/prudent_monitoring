@@ -10,6 +10,7 @@ Rails.application.routes.draw do
         patch :publish, on: :member
       end
       resources :recommendations, only: %i[create]
+      resources :repayments, only: %i[create]
     end
   end
 

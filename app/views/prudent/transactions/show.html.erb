@@ -52,6 +52,16 @@
 
   <%= render "shared/milestones", deal: @deal %>
 
+  <div>
+    <%= render "shared/repayments", deal: @deal %>
+
+    <%= form_with url: prudent_transaction_repayments_path(@deal), method: :post, class: "mt-3 flex gap-2" do |f| %>
+      <%= f.number_field "repayment[amount]", step: :any, min: 0, placeholder: "Amount (₦)",
+            class: "flex-1 rounded-md border border-gray-300 px-3 py-2 text-sm" %>
+      <%= f.submit "Record", class: "rounded-md bg-gray-900 text-white px-4 py-2 text-sm font-medium hover:bg-gray-800 cursor-pointer" %>
+    <% end %>
+  </div>
+
   <div class="md:col-span-2">
     <%= render "shared/risk_alerts", deal: @deal %>
   </div>
